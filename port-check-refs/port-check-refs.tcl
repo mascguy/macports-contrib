@@ -2,7 +2,7 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 #==================================================================================================
-# Check all port references for dangling/invalid references, using the port registry. That
+# Check all port references for dangling/invalid references, using the MacPorts API. That
 # includes every type of dependency, as well as replaced_by.
 #--------------------------------------------------------------------------------------------------
 # Usage:
@@ -77,7 +77,7 @@ foreach {name info_list} ${all_ports} {
             foreach dep $info(${key}) {
                 set target [lindex [split ${dep} ":"] end]
                 if {![info exists valid_ports([string tolower ${target}])]} {
-                    puts "${name}: invalid ${key} -> ${target} (from '${dep}')"
+                    puts "${name}: unknown ${key} -> ${target} (from '${dep}')"
                 }
             }
         }
@@ -87,7 +87,7 @@ foreach {name info_list} ${all_ports} {
     if {[info exists info(replaced_by)]} {
         foreach target $info(replaced_by) {
             if {![info exists valid_ports([string tolower ${target}])]} {
-                puts "${name}: invalid replaced_by -> ${target}"
+                puts "${name}: unknown replaced_by -> ${target}"
             }
         }
     }
